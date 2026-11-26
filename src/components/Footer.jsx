@@ -212,6 +212,7 @@ export const Footer = () => {
 
               <Box sx={{ display: 'flex', gap: 1.5, alignItems: 'center' }}>
                 {[
+                  { icon: 'fa-linkedin-in', link: 'https://www.linkedin.com/in/muralisoftware', label: 'LinkedIn' },
                   { icon: 'fa-twitter', link: 'https://x.com/i/flow/login?redirect_after_login=%2FMuraliVijayBCA1', label: 'Twitter' },
                   { icon: 'fa-facebook', link: 'https://www.facebook.com/share/1ECUmzyGNH/', label: 'Facebook' },
                   { icon: 'fa-instagram', link: 'https://www.instagram.com/__monster__murali__?utm_source=qr&igsh=dzN5cWNwNXI3Mmw4', label: 'Instagram' }
