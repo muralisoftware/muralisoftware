@@ -436,3 +436,49 @@ h1, h2, h3, h4, h5, h6, .navbar-brand {
   animation: dotPulse 2.5s ease-in-out infinite;
 }
 
+/* Ambient Background Light Animations */
+@keyframes ambientOrb1 {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(45px, -35px) scale(1.1);
+  }
+  66% {
+    transform: translate(-30px, 25px) scale(0.92);
+  }
+}
+
+@keyframes ambientOrb2 {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(-40px, 35px) scale(1.12);
+  }
+  66% {
+    transform: translate(35px, -30px) scale(0.9);
+  }
+}
+
+@keyframes ambientOrb3 {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(0.95);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translate(25px, 20px) scale(1.15);
+    opacity: 0.75;
+  }
+}
+
+@keyframes bgFloatTag {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-16px) rotate(6deg);
+  }
+}
+
+

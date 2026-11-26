@@ -8,13 +8,13 @@ import { navItems } from '../data/portfolioData';
 export const Footer = () => {
   return (
     <>
-      {/* Footer Wave Divider (Old Clean Style) */}
+      {/* Footer Wave Divider transitioning into Navy Blue */}
       <Box
         sx={{
           width: '100%',
           overflow: 'hidden',
           lineHeight: 0,
-          backgroundColor: '#f4f6f9',
+          backgroundColor: 'transparent',
           position: 'relative',
           zIndex: 3
         }}
@@ -29,28 +29,37 @@ export const Footer = () => {
             height: '80px'
           }}
         >
-          {/* Wave 1 (Deepest) */}
+          {/* Wave 1 (Deepest Gold accent) */}
           <path
             fill="#C59B27"
-            opacity="0.08"
+            opacity="0.2"
             d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,106.7C960,117,1056,139,1152,144C1248,149,1344,139,1392,133.3L1440,128L1440,200L1392,200C1344,200,1248,200,1152,200C1056,200,960,200,864,200C768,200,672,200,576,200C480,200,384,200,288,200C192,200,96,200,48,200L0,200Z"
           />
-          {/* Wave 2 (Middle) */}
+          {/* Wave 2 (Middle lighter navy) */}
           <path
-            fill="#C59B27"
-            opacity="0.18"
+            fill="#18365B"
+            opacity="0.6"
             d="M0,128L48,122.7C96,117,192,107,288,112C384,117,480,139,576,144C672,149,768,139,864,122.7C960,107,1056,85,1152,90.7C1248,96,1344,128,1392,144L1440,160L1440,200L1392,200C1344,200,1248,200,1152,200C1056,200,960,200,864,200C768,200,672,200,576,200C480,200,384,200,288,200C192,200,96,200,48,200L0,200Z"
           />
-          {/* Wave 3 (Foreground/Solid White) */}
+          {/* Wave 3 (Foreground solid Navy Blue primary) */}
           <path
-            fill="#ffffff"
+            fill="#0F2C59"
             d="M0,160L48,154.7C96,149,192,139,288,144C384,149,480,171,576,170.7C672,171,768,149,864,138.7C960,128,1056,128,1152,133.3C1248,139,1344,149,1392,154.7L1440,160L1440,200L1392,200C1344,200,1248,200,1152,200C1056,200,960,200,864,200C768,200,672,200,576,200C480,200,384,200,288,200C192,200,96,200,48,200L0,200Z"
           />
         </svg>
       </Box>
 
-      {/* Footer Main (Old Light Clean Theme with Perfect Spacing) */}
-      <Box sx={{ py: { xs: 7, md: 9 }, backgroundColor: '#ffffff', position: 'relative', zIndex: 3 }}>
+      {/* Footer Main in Navy Blue Primary Color */}
+      <Box
+        sx={{
+          py: { xs: 7, md: 9 },
+          backgroundColor: '#0F2C59',
+          backgroundImage: 'linear-gradient(180deg, #0F2C59 0%, #0A1E3C 100%)',
+          color: '#ffffff',
+          position: 'relative',
+          zIndex: 3
+        }}
+      >
         <Container maxWidth="lg">
           <Grid container spacing={{ xs: 4, md: 5 }} justifyContent="space-between">
             {/* Quick Navigation Column */}
@@ -62,9 +71,13 @@ export const Footer = () => {
                   mb: 2.5,
                   fontSize: '18px',
                   letterSpacing: '-0.5px',
-                  color: '#051d24'
+                  color: '#ffffff',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 1
                 }}
               >
+                <Box component="span" sx={{ width: '4px', height: '18px', backgroundColor: '#C59B27', borderRadius: '2px' }} />
                 Links
               </Typography>
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.2 }}>
@@ -83,7 +96,7 @@ export const Footer = () => {
                       }
                     }}
                     sx={{
-                      color: '#425f65',
+                      color: 'rgba(255, 255, 255, 0.78)',
                       textDecoration: 'none',
                       fontSize: '14.5px',
                       fontWeight: 500,
@@ -93,13 +106,13 @@ export const Footer = () => {
                       gap: 1,
                       transition: 'all 0.2s ease',
                       '&:hover': {
-                        color: '#0F2C59',
+                        color: '#C59B27',
                         transform: 'translateX(4px)',
                         fontWeight: 600
                       }
                     }}
                   >
-                    <span style={{ color: '#0F2C59', fontSize: '13px', lineHeight: 1 }}>›</span>
+                    <span style={{ color: '#C59B27', fontSize: '13px', lineHeight: 1 }}>›</span>
                     {item.label}
                   </Box>
                 ))}
@@ -115,9 +128,13 @@ export const Footer = () => {
                   mb: 2.5,
                   fontSize: '18px',
                   letterSpacing: '-0.5px',
-                  color: '#051d24'
+                  color: '#ffffff',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 1
                 }}
               >
+                <Box component="span" sx={{ width: '4px', height: '18px', backgroundColor: '#C59B27', borderRadius: '2px' }} />
                 Services
               </Typography>
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.2 }}>
@@ -131,20 +148,21 @@ export const Footer = () => {
                   <Typography
                     key={serv}
                     sx={{
-                      color: '#425f65',
+                      color: 'rgba(255, 255, 255, 0.78)',
                       fontSize: '14.5px',
                       fontWeight: 500,
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: 1,
                       transition: 'all 0.2s ease',
+                      cursor: 'default',
                       '&:hover': {
-                        color: '#0F2C59',
+                        color: '#C59B27',
                         transform: 'translateX(4px)'
                       }
                     }}
                   >
-                    <span style={{ color: '#0F2C59', fontSize: '13px', lineHeight: 1 }}>›</span>
+                    <span style={{ color: '#C59B27', fontSize: '13px', lineHeight: 1 }}>›</span>
                     {serv}
                   </Typography>
                 ))}
@@ -160,49 +178,53 @@ export const Footer = () => {
                   mb: 2.5,
                   fontSize: '18px',
                   letterSpacing: '-0.5px',
-                  color: '#051d24'
+                  color: '#ffffff',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 1
                 }}
               >
+                <Box component="span" sx={{ width: '4px', height: '18px', backgroundColor: '#C59B27', borderRadius: '2px' }} />
                 Have a Question?
               </Typography>
               
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, mb: 3 }}>
                 <Box sx={{ display: 'flex', gap: 1.8, alignItems: 'flex-start' }}>
-                  <RoomIcon sx={{ color: '#0F2C59', fontSize: '20px', mt: 0.2, flexShrink: 0 }} />
-                  <Typography sx={{ color: '#425f65', fontSize: '14.5px', fontWeight: 500, lineHeight: 1.5 }}>
+                  <RoomIcon sx={{ color: '#C59B27', fontSize: '20px', mt: 0.2, flexShrink: 0 }} />
+                  <Typography sx={{ color: 'rgba(255, 255, 255, 0.82)', fontSize: '14.5px', fontWeight: 500, lineHeight: 1.5 }}>
                     T-Nagar, Chennai, Tamil Nadu - 600017, India
                   </Typography>
                 </Box>
                 <Box sx={{ display: 'flex', gap: 1.8, alignItems: 'center' }}>
-                  <PhoneIcon sx={{ color: '#0F2C59', fontSize: '20px', flexShrink: 0 }} />
+                  <PhoneIcon sx={{ color: '#C59B27', fontSize: '20px', flexShrink: 0 }} />
                   <Typography
                     component="a"
                     href="tel:+919361659922"
                     sx={{
-                      color: '#425f65',
+                      color: 'rgba(255, 255, 255, 0.82)',
                       fontSize: '14.5px',
                       fontWeight: 500,
                       textDecoration: 'none',
                       transition: 'color 0.2s ease',
-                      '&:hover': { color: '#0F2C59', fontWeight: 600 }
+                      '&:hover': { color: '#C59B27', fontWeight: 600 }
                     }}
                   >
                     +91 93616 59922
                   </Typography>
                 </Box>
                 <Box sx={{ display: 'flex', gap: 1.8, alignItems: 'flex-start' }}>
-                  <EmailIcon sx={{ color: '#0F2C59', fontSize: '20px', mt: 0.2, flexShrink: 0 }} />
+                  <EmailIcon sx={{ color: '#C59B27', fontSize: '20px', mt: 0.2, flexShrink: 0 }} />
                   <Typography
                     component="a"
                     href="mailto:muralip.software.engineer@gmail.com"
                     sx={{
-                      color: '#425f65',
+                      color: 'rgba(255, 255, 255, 0.82)',
                       fontSize: '14.5px',
                       fontWeight: 500,
                       textDecoration: 'none',
                       wordBreak: 'break-all',
                       transition: 'color 0.2s ease',
-                      '&:hover': { color: '#0F2C59', fontWeight: 600 }
+                      '&:hover': { color: '#C59B27', fontWeight: 600 }
                     }}
                   >
                     muralip.software.engineer@gmail.com
@@ -224,16 +246,17 @@ export const Footer = () => {
                     target="_blank"
                     aria-label={social.label}
                     sx={{
-                      backgroundColor: 'rgba(15, 44, 89, 0.05)',
-                      color: '#0F2C59',
+                      backgroundColor: 'rgba(255, 255, 255, 0.08)',
+                      color: '#ffffff',
                       width: 42,
                       height: 42,
-                      border: '1px solid rgba(15, 44, 89, 0.12)',
+                      border: '1px solid rgba(197, 155, 39, 0.35)',
                       borderRadius: '10px',
                       '&:hover': {
-                        backgroundColor: '#0F2C59',
-                        color: '#ffffff',
-                        boxShadow: '0 4px 15px rgba(15, 44, 89, 0.25)',
+                        backgroundColor: '#C59B27',
+                        color: '#0F2C59',
+                        borderColor: '#C59B27',
+                        boxShadow: '0 4px 15px rgba(197, 155, 39, 0.4)',
                         transform: 'translateY(-2px)'
                       },
                       transition: 'all 0.25s ease'
@@ -247,10 +270,10 @@ export const Footer = () => {
           </Grid>
 
           {/* Copyright Divider */}
-          <Box sx={{ borderTop: '1px solid rgba(15, 44, 89, 0.08)', mt: 6, pt: 4, textAlign: 'center' }}>
-            <Typography variant="body2" sx={{ color: 'rgba(5, 29, 36, 0.5)', textAlign: 'center' }}>
+          <Box sx={{ borderTop: '1px solid rgba(255, 255, 255, 0.12)', mt: 6, pt: 4, textAlign: 'center' }}>
+            <Typography variant="body2" sx={{ color: 'rgba(255, 255, 255, 0.65)', textAlign: 'center' }}>
               Copyright © {new Date().getFullYear()}{' '}
-              <Link href="https://muralisoftware.vercel.app/" target="_blank" sx={{ color: '#0F2C59', textDecoration: 'none', '&:hover': { color: '#0B203E' } }}>
+              <Link href="https://muralisoftware.vercel.app/" target="_blank" sx={{ color: '#C59B27', fontWeight: 600, textDecoration: 'none', '&:hover': { color: '#FFE5A0', textDecoration: 'underline' } }}>
                 muralisoftware
               </Link>. All rights reserved.
             </Typography>

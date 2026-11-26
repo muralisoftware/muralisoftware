@@ -21,15 +21,123 @@ export const HomePage = () => {
           justifyContent: 'center',
           overflow: 'hidden',
           backgroundColor: '#f8fafc',
-          backgroundImage: `
-            radial-gradient(circle at 18% 25%, rgba(197, 155, 39, 0.08) 0%, transparent 45%),
-            radial-gradient(circle at 82% 70%, rgba(15, 44, 89, 0.07) 0%, transparent 50%),
-            radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.85) 0%, transparent 70%)
-          `,
           pt: { xs: 12, md: 8 },
           pb: { xs: 6, md: 4 }
         }}
       >
+        {/* Ambient Animated Glow Orbs (Light & Pure CSS) */}
+        <Box
+          sx={{
+            position: 'absolute',
+            top: '6%',
+            left: '4%',
+            width: { xs: '280px', sm: '380px', md: '500px' },
+            height: { xs: '280px', sm: '380px', md: '500px' },
+            borderRadius: '50%',
+            background: 'radial-gradient(circle, rgba(197, 155, 39, 0.14) 0%, rgba(197, 155, 39, 0.03) 50%, transparent 70%)',
+            filter: 'blur(60px)',
+            animation: 'ambientOrb1 18s ease-in-out infinite',
+            pointerEvents: 'none',
+            zIndex: 1
+          }}
+        />
+        <Box
+          sx={{
+            position: 'absolute',
+            bottom: '8%',
+            right: '6%',
+            width: { xs: '320px', sm: '420px', md: '560px' },
+            height: { xs: '320px', sm: '420px', md: '560px' },
+            borderRadius: '50%',
+            background: 'radial-gradient(circle, rgba(15, 44, 89, 0.09) 0%, rgba(15, 44, 89, 0.02) 55%, transparent 75%)',
+            filter: 'blur(70px)',
+            animation: 'ambientOrb2 22s ease-in-out infinite',
+            pointerEvents: 'none',
+            zIndex: 1
+          }}
+        />
+        <Box
+          sx={{
+            position: 'absolute',
+            top: '42%',
+            left: '40%',
+            width: { xs: '240px', sm: '320px', md: '400px' },
+            height: { xs: '240px', sm: '320px', md: '400px' },
+            borderRadius: '50%',
+            background: 'radial-gradient(circle, rgba(13, 148, 136, 0.08) 0%, rgba(13, 148, 136, 0.02) 50%, transparent 70%)',
+            filter: 'blur(55px)',
+            animation: 'ambientOrb3 15s ease-in-out infinite',
+            pointerEvents: 'none',
+            zIndex: 1
+          }}
+        />
+
+        {/* Subtle Tech Dot Matrix Grid */}
+        <Box
+          sx={{
+            position: 'absolute',
+            inset: 0,
+            backgroundImage: 'radial-gradient(rgba(15, 44, 89, 0.06) 1.2px, transparent 1.2px)',
+            backgroundSize: { xs: '24px 24px', md: '30px 30px' },
+            maskImage: 'radial-gradient(ellipse 75% 65% at 50% 45%, #000 35%, transparent 95%)',
+            WebkitMaskImage: 'radial-gradient(ellipse 75% 65% at 50% 45%, #000 35%, transparent 95%)',
+            pointerEvents: 'none',
+            zIndex: 1
+          }}
+        />
+
+        {/* Floating Ambient Developer Symbols */}
+        <Box
+          sx={{
+            position: 'absolute',
+            top: '18%',
+            left: { xs: '4%', md: '7%' },
+            fontFamily: "'Fira Code', monospace",
+            fontSize: { xs: '20px', md: '26px' },
+            fontWeight: 700,
+            color: 'rgba(197, 155, 39, 0.22)',
+            animation: 'bgFloatTag 8s ease-in-out infinite',
+            pointerEvents: 'none',
+            zIndex: 1,
+            userSelect: 'none'
+          }}
+        >
+          &lt;/&gt;
+        </Box>
+        <Box
+          sx={{
+            position: 'absolute',
+            bottom: '22%',
+            left: { xs: '8%', md: '12%' },
+            fontFamily: "'Fira Code', monospace",
+            fontSize: { xs: '22px', md: '28px' },
+            fontWeight: 700,
+            color: 'rgba(15, 44, 89, 0.16)',
+            animation: 'bgFloatTag 10s ease-in-out infinite 2s',
+            pointerEvents: 'none',
+            zIndex: 1,
+            userSelect: 'none'
+          }}
+        >
+          &#123; &#125;
+        </Box>
+        <Box
+          sx={{
+            position: 'absolute',
+            top: '26%',
+            right: { xs: '3%', md: '6%' },
+            fontFamily: "'Fira Code', monospace",
+            fontSize: { xs: '18px', md: '22px' },
+            fontWeight: 700,
+            color: 'rgba(197, 155, 39, 0.18)',
+            animation: 'bgFloatTag 9s ease-in-out infinite 1s',
+            pointerEvents: 'none',
+            zIndex: 1,
+            userSelect: 'none'
+          }}
+        >
+          // dev
+        </Box>
         <Container maxWidth="xl" sx={{ zIndex: 2, position: 'relative', px: { xs: 2.5, sm: 4, md: 6, lg: 8 }, py: { xs: 4, md: 6 } }}>
           <Grid container spacing={{ xs: 5, md: 4, lg: 6 }} alignItems="center">
             {/* Left Column: Intro text & actions */}
