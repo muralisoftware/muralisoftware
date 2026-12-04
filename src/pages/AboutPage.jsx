@@ -1,11 +1,15 @@
 import React from 'react';
-import { Container, Grid, Box, Typography, Paper, Card } from '@mui/material';
+import { Container, Grid, Box, Typography, Paper, Card, Chip } from '@mui/material';
 import MusicNoteIcon from '@mui/icons-material/MusicNote';
 import FlightIcon from '@mui/icons-material/Flight';
 import BrushIcon from '@mui/icons-material/Brush';
 import SportsBasketballIcon from '@mui/icons-material/SportsBasketball';
+import SchoolIcon from '@mui/icons-material/School';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import AutorenewIcon from '@mui/icons-material/Autorenew';
 import { ScrollFadeIn } from '../components/UIComponents';
 import { useLightbox } from '../context/LightboxContext';
+import { educationData } from '../data/portfolioData';
 
 export const AboutPage = () => {
   const { handleOpenLightbox } = useLightbox();
@@ -108,6 +112,11 @@ export const AboutPage = () => {
                         <strong style={{ color: '#0F2C59' }}>Email:</strong> muralip.software.engineer@gmail.com
                       </Typography>
                     </Grid>
+                    <Grid item xs={12}>
+                      <Typography variant="body2" sx={{ fontSize: '15px', color: '#051d24' }}>
+                        <strong style={{ color: '#0F2C59' }}>Education:</strong> MBA (HR) — Alagappa University (2026–2027, Pursuing) • BCA
+                      </Typography>
+                    </Grid>
                   </Grid>
                 </Paper>
 
@@ -149,6 +158,144 @@ export const AboutPage = () => {
             </ScrollFadeIn>
           </Grid>
         </Grid>
+
+        {/* Education Section */}
+        <Box sx={{ mt: 12 }}>
+          <Box sx={{ textAlign: 'center', mb: 6 }}>
+            <Typography variant="subtitle2" sx={{ color: '#C59B27', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '2px', mb: 1 }}>
+              Academic Background
+            </Typography>
+            <Typography variant="h3" sx={{ fontWeight: 800, mb: 1.5, fontSize: { xs: '28px', md: '38px' }, color: '#051d24' }}>
+              Education &amp; Qualifications
+            </Typography>
+            <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: '620px', margin: '0 auto', fontSize: '15px' }}>
+              Combining strong computer applications foundations with ongoing postgraduate studies in Human Resource Management.
+            </Typography>
+          </Box>
+
+          <Grid container spacing={4}>
+            {educationData.map((edu, idx) => (
+              <Grid item xs={12} md={6} key={idx}>
+                <ScrollFadeIn delay={idx * 0.12}>
+                  <Card
+                    sx={{
+                      height: '100%',
+                      p: { xs: 3, sm: 4 },
+                      background: '#ffffff',
+                      border: edu.status === 'Pursuing'
+                        ? '1.5px solid rgba(197, 155, 39, 0.45)'
+                        : '1px solid rgba(15, 44, 89, 0.15)',
+                      boxShadow: '0 15px 40px rgba(15, 44, 89, 0.06)',
+                      borderRadius: '24px',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      justifyContent: 'space-between',
+                      transition: 'all 0.35s ease',
+                      '&:hover': {
+                        transform: 'translateY(-6px)',
+                        boxShadow: '0 22px 45px rgba(15, 44, 89, 0.12)'
+                      }
+                    }}
+                  >
+                    <Box>
+                      {/* Top Header: Icon + Period Badge */}
+                      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2.5, flexWrap: 'wrap', gap: 1 }}>
+                        <Box
+                          sx={{
+                            width: 48,
+                            height: 48,
+                            borderRadius: '14px',
+                            backgroundColor: 'rgba(15, 44, 89, 0.07)',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            color: '#0F2C59'
+                          }}
+                        >
+                          <SchoolIcon sx={{ fontSize: 26 }} />
+                        </Box>
+
+                        <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
+                          <Chip
+                            label={edu.mode}
+                            size="small"
+                            sx={{
+                              backgroundColor: 'rgba(15, 44, 89, 0.06)',
+                              color: '#0F2C59',
+                              fontWeight: 600,
+                              fontSize: '12px'
+                            }}
+                          />
+                          <Chip
+                            label={edu.period}
+                            size="small"
+                            sx={{
+                              backgroundColor: edu.status === 'Pursuing' ? 'rgba(197, 155, 39, 0.15)' : 'rgba(15, 44, 89, 0.1)',
+                              color: edu.status === 'Pursuing' ? '#9A7512' : '#0F2C59',
+                              fontWeight: 700,
+                              fontSize: '12px'
+                            }}
+                          />
+                        </Box>
+                      </Box>
+
+                      <Typography variant="h5" sx={{ fontWeight: 800, color: '#051d24', fontSize: { xs: '19px', sm: '21px' }, mb: 0.5 }}>
+                        {edu.degree}
+                      </Typography>
+                      <Typography variant="subtitle1" sx={{ color: '#C59B27', fontWeight: 700, fontSize: '15px', mb: 0.5 }}>
+                        {edu.specialization}
+                      </Typography>
+                      <Typography variant="body2" sx={{ color: '#0F2C59', fontWeight: 600, fontSize: '14px', mb: 2 }}>
+                        {edu.institution}
+                      </Typography>
+
+                      <Typography variant="body2" sx={{ color: '#425f65', lineHeight: 1.7, fontSize: '14.5px', mb: 3 }}>
+                        {edu.description}
+                      </Typography>
+                    </Box>
+
+                    {/* Semester / Status Badges */}
+                    <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, pt: 2, borderTop: '1px solid rgba(15, 44, 89, 0.08)' }}>
+                      {edu.semesters.map((sem, sIdx) => {
+                        const isCompleted = sem.state === 'completed';
+                        const isOngoing = sem.state === 'ongoing';
+                        return (
+                          <Chip
+                            key={sIdx}
+                            icon={
+                              isCompleted ? (
+                                <CheckCircleIcon sx={{ fontSize: '16px !important', color: '#0f766e !important' }} />
+                              ) : isOngoing ? (
+                                <AutorenewIcon sx={{ fontSize: '16px !important', color: '#9A7512 !important' }} />
+                              ) : undefined
+                            }
+                            label={sem.label}
+                            size="small"
+                            sx={{
+                              backgroundColor: isCompleted
+                                ? 'rgba(15, 118, 110, 0.1)'
+                                : isOngoing
+                                  ? 'rgba(197, 155, 39, 0.16)'
+                                  : 'rgba(15, 44, 89, 0.06)',
+                              color: isCompleted
+                                ? '#0f766e'
+                                : isOngoing
+                                  ? '#9A7512'
+                                  : '#0F2C59',
+                              fontWeight: 600,
+                              fontSize: '12px',
+                              borderRadius: '8px'
+                            }}
+                          />
+                        );
+                      })}
+                    </Box>
+                  </Card>
+                </ScrollFadeIn>
+              </Grid>
+            ))}
+          </Grid>
+        </Box>
 
         {/* Certifications Section */}
         <Box sx={{ mt: 12 }}>

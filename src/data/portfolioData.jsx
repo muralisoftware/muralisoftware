@@ -332,3 +332,34 @@ export const clientsData = [
   { logo: 'images/rubix.jpg', name: 'Rubix' },
   { logo: 'images/kontact_consortium_logo.jpeg', name: 'Kontact Consortium' }
 ];
+
+export const educationData = [
+  {
+    degree: 'Master of Business Administration (MBA)',
+    specialization: 'Human Resources (HR)',
+    institution: 'Alagappa University',
+    mode: 'Distance Education',
+    period: '2026 – 2027',
+    status: 'Pursuing',
+    semesters: [
+      { label: 'Semester 1: Completed', state: 'completed' },
+      { label: 'Semester 2: Ongoing', state: 'ongoing' },
+      { label: '4 Semesters Program', state: 'info' }
+    ],
+    description:
+      'Developing strategic expertise in Human Resource Management, organizational behavior, and business operations to complement full-stack & Odoo ERP engineering.'
+  },
+  {
+    degree: 'Bachelor of Computer Applications (BCA)',
+    specialization: 'Computer Applications & Software Development',
+    institution: 'Undergraduate Degree',
+    mode: 'Full-Time',
+    period: 'Completed',
+    status: 'Graduated',
+    semesters: [
+      { label: 'Degree Completed', state: 'completed' }
+    ],
+    description:
+      'Built a strong foundation in programming, data structures, database management systems, and software engineering principles.'
+  }
+];
